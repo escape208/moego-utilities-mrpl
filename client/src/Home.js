@@ -28,7 +28,7 @@ import DayCareSummaryPage from './pages/DayCareSummaryPage';
 function Copyright(props) {
   return (
     <Typography variant="body2" color="text.secondary" align="center" {...props}>
-      {'Copyright © ' + new Date().getFullYear()} DOG CARE VENTURES, LLC
+      {'Copyright © ' + new Date().getFullYear()} MEADOW RIDGE PET LODGE. All rights reserved.
     </Typography>
   );
 }
@@ -82,10 +82,10 @@ const Drawer = styled(MuiDrawer, { shouldForwardProp: (prop) => prop !== 'open' 
 const defaultTheme = createTheme({
   palette: {
     primary: {
-      main: '#672e89',
+      main: '#8A4E1F',
     },
     secondary: {
-      main: '#f0af13',
+      main: '#0B1215',
     }
   }
 });

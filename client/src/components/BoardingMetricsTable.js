@@ -39,15 +39,22 @@ function BoardingMetricsTable({ data }) {
             width: 100
         },
         {
-            headerName: 'Overnight S&P',
-            field: 'total_overnight_stay_n_play_dogs',
+            headerName: 'Overnight Classic',
+            field: 'total_overnight_classic_dogs',
             headerClassName: 'table--column--header',
             type: 'number',
             width: 125
         },
         {
-            headerName: 'Overnight Sleepover',
-            field: 'total_overnight_sleepover_dogs',
+            headerName: 'Overnight Presidential',
+            field: 'total_overnight_presidential_dogs',
+            headerClassName: 'table--column--header',
+            type: 'number',
+            width: 150
+        },
+        {
+            headerName: 'Overnight Training Retreat',
+            field: 'total_overnight_training_retreat_dogs',
             headerClassName: 'table--column--header',
             type: 'number',
             width: 150

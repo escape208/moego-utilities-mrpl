@@ -10,17 +10,21 @@ class BoardingMetricsBase(BaseModel):
     end_date: datetime.date
     total_dogs: int
     total_employee_dogs: int
-    total_sleepover_dogs: int
-    total_stay_n_play_dogs: int
+    total_classic_dogs: int
+    total_presidential_dogs: int
+    total_training_retreat_dogs: int
     total_in_house_dogs: int
     total_arriving_dogs: int
-    total_arriving_sleepover_dogs: int
-    total_arriving_stay_n_play_dogs: int
+    total_arriving_classic_dogs: int
+    total_arriving_presidential_dogs: int
+    total_arriving_training_retreat_dogs: int
     total_departing_dogs: int
-    total_departing_sleepover_dogs: int
-    total_departing_stay_n_play_dogs: int
-    total_overnight_sleepover_dogs: int
-    total_overnight_stay_n_play_dogs: int
+    total_departing_classic_dogs: int
+    total_departing_presidential_dogs: int
+    total_departing_training_retreat_dogs: int
+    total_overnight_classic_dogs: int
+    total_overnight_presidential_dogs: int
+    total_overnight_training_retreat_dogs: int
     total_overnight_dogs: int
     average_dogs_per_day: float
 

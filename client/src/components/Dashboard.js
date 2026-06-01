@@ -27,7 +27,7 @@ function Dashboard() {
     document.title = "MoeGo Utilities - Dashboard";
 
     const [dayCareData, setDayCareData] = useState({ total_dogs: 0, total_employee_dogs: 0, total_enrichment_daycare_dogs: 0, total_day_n_play_dogs: 0, total_unknown_daycare_dogs: 0 });
-    const [boardingData, setBoardingData] = useState({ total_dogs: 0, total_employee_dogs: 0, total_sleepover_dogs: 0, total_stay_n_play_dogs: 0, total_overnight_dogs: 0, total_in_house_dogs: 0, total_arriving_dogs: 0, total_arriving_sleepover_dogs: 0, total_arriving_stay_n_play_dogs: 0, total_departing_dogs: 0, total_departing_sleepover_dogs: 0, total_departing_stay_n_play_dogs: 0, total_overnight_sleepover_dogs: 0, total_overnight_stay_n_play_dogs: 0, average_dogs_per_day: 0 });
+    const [boardingData, setBoardingData] = useState({ total_dogs: 0, total_employee_dogs: 0, total_classic_dogs: 0, total_presidential_dogs: 0, total_training_retreat_dogs: 0, total_overnight_dogs: 0, total_in_house_dogs: 0, total_arriving_dogs: 0, total_arriving_classic_dogs: 0, total_arriving_presidential_dogs: 0, total_arriving_training_retreat_dogs: 0, total_departing_dogs: 0, total_departing_classic_dogs: 0, total_departing_presidential_dogs: 0, total_departing_training_retreat_dogs: 0, total_overnight_classic_dogs: 0, total_overnight_presidential_dogs: 0, total_overnight_training_retreat_dogs: 0, average_dogs_per_day: 0 });
     const [loading, setLoading] = useState(false);
     const [status, setStatus] = useState(null);
     const [statusLoading, setStatusLoading] = useState(true);
@@ -130,12 +130,12 @@ function Dashboard() {
             params.end = start;
 
             const resp = await axios.get(url, { params });
-            console.debug("Response:");
-            console.debug(resp.data);
+            console.log("Response:");
+            console.log(resp.data);
             setDayCareData(resp.data.daycare_metrics);
             setBoardingData(resp.data.boarding_metrics);
-            console.debug("Day care appointments:");
-            console.debug(resp.data.daycare_appointments);
+            console.log("Day care appointments:");
+            console.log(resp.data.daycare_appointments);
             setDayCareAppointments(resp.data.daycare_appointments || []);
             setBoardingAppointments(resp.data.boarding_appointments || []);
 
@@ -211,8 +211,9 @@ function Dashboard() {
                             </Grid>
                             <Grid size={12}>
                                 <Typography variant="body1" component="div">
-                                    Sleepover: <b>{overnightDogs.total_overnight_sleepover_dogs}</b> <br />
-                                    Stay-n-Play: <b>{overnightDogs.total_overnight_stay_n_play_dogs}</b> <br />
+                                    Classic: <b>{overnightDogs.total_overnight_classic_dogs}</b> <br />
+                                    Presidential: <b>{overnightDogs.total_overnight_presidential_dogs}</b> <br />
+                                    Training Retreat: <b>{overnightDogs.total_overnight_training_retreat_dogs}</b> <br />
                                 </Typography>
                             </Grid>
                             <Grid size={12}>
@@ -239,7 +240,6 @@ function Dashboard() {
                             <Grid size={12}>
                                 <Typography variant="body1" component="div">
                                     Day Care: <b>{tomorrowDayCareDogs.total_enrichment_daycare_dogs}</b> <br />
-                                    Day-n-Play: <b>{tomorrowDayCareDogs.total_day_n_play_dogs}</b> <br />
                                     Unknown Type: <b>{tomorrowDayCareDogs.total_unknown_daycare_dogs}</b> <br />
                                 </Typography>
                             </Grid>
@@ -284,19 +284,11 @@ function Dashboard() {
                                 </Typography>
                             </Grid>
                             <Grid size={6}>
-                                Total Enrichment Day Care Dogs:
+                                Total Day Care Dogs:
                             </Grid>
                             <Grid size={6}>
                                 <Typography component="div" color="primary">
                                     <b>{dayCareData.total_enrichment_daycare_dogs}</b>
-                                </Typography>
-                            </Grid>
-                            <Grid size={6}>
-                                Total Day-n-Play Dogs:
-                            </Grid>
-                            <Grid size={6}>
-                                <Typography component="div" color="primary">
-                                    <b>{dayCareData.total_day_n_play_dogs}</b>
                                 </Typography>
                             </Grid>
                             <Grid size={6}>
@@ -333,19 +325,27 @@ function Dashboard() {
                                 </Typography>
                             </Grid>
                             <Grid size={5}>
-                                Sleepover Arrivals:
+                                Classic Arrivals:
                             </Grid>
                             <Grid size={1}>
                                 <Typography component="div" color="primary">
-                                    <b>{boardingData.total_arriving_sleepover_dogs}</b>
+                                    <b>{boardingData.total_arriving_classic_dogs}</b>
                                 </Typography>
                             </Grid>
                             <Grid size={5}>
-                                Stay-n-Play Arrivals:
+                                Presidential Arrivals:
                             </Grid>
                             <Grid size={1}>
                                 <Typography component="div" color="primary">
-                                    <b>{boardingData.total_arriving_stay_n_play_dogs}</b>
+                                    <b>{boardingData.total_arriving_presidential_dogs}</b>
+                                </Typography>
+                            </Grid>
+                            <Grid size={5}>
+                                Training Retreat Arrivals:
+                            </Grid>
+                            <Grid size={1}>
+                                <Typography component="div" color="primary">
+                                    <b>{boardingData.total_arriving_training_retreat_dogs}</b>
                                 </Typography>
                             </Grid>
                             <Grid size={12}>
@@ -354,19 +354,27 @@ function Dashboard() {
                                 </Typography>
                             </Grid>
                             <Grid size={5}>
-                                Sleepover Departures:
+                                Classic Departures:
                             </Grid>
                             <Grid size={1}>
                                 <Typography component="div" color="primary">
-                                    <b>{boardingData.total_departing_sleepover_dogs}</b>
+                                    <b>{boardingData.total_departing_classic_dogs}</b>
                                 </Typography>
                             </Grid>
                             <Grid size={5}>
-                                Stay-n-Play Departures:
+                                Presidential Departures:
                             </Grid>
                             <Grid size={1}>
                                 <Typography component="div" color="primary">
-                                    <b>{boardingData.total_departing_stay_n_play_dogs}</b>
+                                    <b>{boardingData.total_departing_presidential_dogs}</b>
+                                </Typography>
+                            </Grid>
+                            <Grid size={5}>
+                                Training Retreat Departures:
+                            </Grid>
+                            <Grid size={1}>
+                                <Typography component="div" color="primary">
+                                    <b>{boardingData.total_departing_training_retreat_dogs}</b>
                                 </Typography>
                             </Grid>
                             <Grid size={12}>
@@ -375,19 +383,27 @@ function Dashboard() {
                                 </Typography>
                             </Grid>
                             <Grid size={5}>
-                                Overnight Sleepover Dogs:
+                                Classic Dogs:
                             </Grid>
                             <Grid size={1}>
                                 <Typography component="div" color="primary">
-                                    <b>{boardingData.total_overnight_sleepover_dogs}</b>
+                                    <b>{boardingData.total_overnight_classic_dogs}</b>
                                 </Typography>
                             </Grid>
                             <Grid size={5}>
-                                Overnight Stay-n-Play Dogs:
+                                Presidential Dogs:
                             </Grid>
                             <Grid size={1}>
                                 <Typography component="div" color="primary">
-                                    <b>{boardingData.total_overnight_stay_n_play_dogs}</b>
+                                    <b>{boardingData.total_overnight_presidential_dogs}</b>
+                                </Typography>
+                            </Grid>
+                            <Grid size={5}>
+                                Training Retreat Dogs:
+                            </Grid>
+                            <Grid size={1}>
+                                <Typography component="div" color="primary">
+                                    <b>{boardingData.total_overnight_training_retreat_dogs}</b>
                                 </Typography>
                             </Grid>
                             <Grid size={12}>
@@ -396,19 +412,27 @@ function Dashboard() {
                                 </Typography>
                             </Grid>
                             <Grid size={5}>
-                                Total Sleepover Dogs:
+                                Total Classic Dogs:
                             </Grid>
                             <Grid size={1}>
                                 <Typography component="div" color="primary">
-                                    <b>{boardingData.total_sleepover_dogs}</b>
+                                    <b>{boardingData.total_classic_dogs}</b>
                                 </Typography>
                             </Grid>
                             <Grid size={5}>
-                                Total Stay-n-Play Dogs:
+                                Total Presidential Dogs:
                             </Grid>
                             <Grid size={1}>
                                 <Typography component="div" color="primary">
-                                    <b>{boardingData.total_stay_n_play_dogs}</b>
+                                    <b>{boardingData.total_presidential_dogs}</b>
+                                </Typography>
+                            </Grid>
+                            <Grid size={5}>
+                                Total Training Retreat Dogs:
+                            </Grid>
+                            <Grid size={1}>
+                                <Typography component="div" color="primary">
+                                    <b>{boardingData.total_training_retreat_dogs}</b>
                                 </Typography>
                             </Grid>
                             <Grid size={5}>
@@ -433,14 +457,6 @@ function Dashboard() {
                             <Grid size={1}>
                                 <Typography component="div" color="primary">
                                     <b>{boardingData.total_in_house_dogs}</b>
-                                </Typography>
-                            </Grid>
-                            <Grid size={5}>
-                                Average Per Day:
-                            </Grid>
-                            <Grid size={1}>
-                                <Typography component="div" color="primary">
-                                    <b>{boardingData.average_dogs_per_day.toFixed(2)}</b>
                                 </Typography>
                             </Grid>
                         </Grid>

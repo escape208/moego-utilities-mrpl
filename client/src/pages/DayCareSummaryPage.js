@@ -18,8 +18,8 @@ function DayCareSummaryPage() {
     document.title = "Daycare Summary";
 
     const [totalAverage, setTotalAverage] = useState(0);
-    const [totalEDayCareAverage, setTotalEDaycareAverage] = useState(0);
-    const [daycareData, setDaycareData] = useState({ start_date: "", total_employee_dogs: 0, total_enrichment_daycare_dogs: 0, total_day_n_play_dogs: 0, total_unknown_daycare_dogs: 0, total_dogs: 0});
+    const [totalFullDaycareAverage, setTotalFullDaycareAverage] = useState(0);
+    const [daycareData, setDaycareData] = useState({ start_date: "", total_employee_dogs: 0, total_full_day_dogs: 0, total_half_day_dogs: 0, total_unknown_daycare_dogs: 0, total_dogs: 0});
     const [alert, setAlert] = useState({ visible: false, status: '', message: '' });
     const [startDate, setStartDate] = useState(dayjs().format('YYYY-MM-DD'));
     const [endDate, setEndDate] = useState(dayjs().format('YYYY-MM-DD'));
@@ -75,7 +75,7 @@ function DayCareSummaryPage() {
             console.debug(resp.data);
             setDaycareData(resp.data && resp.data.daycare_data || []);
             setTotalAverage(resp.data && resp.data.daycare_data && resp.data.daycare_data.length > 0 ? (resp.data.daycare_data.reduce((sum, day) => sum + day.total_dogs, 0) / resp.data.daycare_data.length).toFixed(2) : 0);
-            setTotalEDaycareAverage(resp.data && resp.data.daycare_data && resp.data.daycare_data.length > 0 ? (resp.data.daycare_data.reduce((sum, day) => sum + day.total_enrichment_daycare_dogs, 0) / resp.data.daycare_data.length).toFixed(2) : 0);
+            setTotalFullDaycareAverage(resp.data && resp.data.daycare_data && resp.data.daycare_data.length > 0 ? (resp.data.daycare_data.reduce((sum, day) => sum + day.total_full_day_dogs, 0) / resp.data.daycare_data.length).toFixed(2) : 0);
 
         } catch (e) {
             console.error('Error fetching data', e);
@@ -180,7 +180,7 @@ function DayCareSummaryPage() {
                             <Grid container spacing={1}>
                                 <Grid size={12}>
                                     <Typography variant="h5" component="div" color="primary">
-                                        Enrichment Avg Per Day
+                                        Full Dogs Avg Per Day
                                     </Typography>
                                 </Grid>
                                 <Grid size={12}>
@@ -190,7 +190,7 @@ function DayCareSummaryPage() {
                                 </Grid>
                                 <Grid size={12}>
                                     <Typography variant="h2" component="div" color="primary">
-                                        {totalEDayCareAverage}
+                                        {totalFullDaycareAverage}
                                     </Typography>
                                 </Grid>
                             </Grid>

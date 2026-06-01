@@ -48,7 +48,7 @@ async def store_data(
             if filetype == "daycare":
                 dogs = str(row[9]).split(",") if row[9] else []
             elif filetype == "boarding":
-                dogs = str(row[4]).split(",") if row[4] else []
+                dogs = str(row[11]).split(",") if row[11] else []
             else:
                 logging.error(
                     f"Invalid filetype: {filetype}. Expected 'daycare' or 'boarding'.")
@@ -56,19 +56,19 @@ async def store_data(
                     status_code=400, detail="Invalid filetype. Expected 'daycare' or 'boarding'.")
 
             if filetype == "boarding":
-                temp_services = str(row[8])
-                if row[8] == "" or row[8] is None:
+                temp_services = str(row[15])
+                if row[15] == "" or row[15] is None:
                     logging.debug(
                         "No Services set, trying to determine from Lodgings")
-                    if str(row[3]).lower().startswith("snp"):
+                    if str(row[5]).lower().__contains__("(w)") > 0:
                         logging.debug(
-                            "Set Services to Stay-n-Play based on Lodgings")
-                        temp_services = "Stay-n-Play"
+                            "Set Services to Presidential based on Lodgings")
+                        temp_services = "Presidential"
 
                     else:
                         logging.debug(
-                            "Set Services to Sleepover based on Lodgings")
-                        temp_services = "Sleepover"
+                            "Set Services to Classic based on Lodgings")
+                        temp_services = "Classic"
 
             for dog in dogs:
                 if dog.strip():
@@ -77,7 +77,7 @@ async def store_data(
             rowTemp = row + (qtyOfDogs,)
 
             rowTemp = list(rowTemp)
-            rowTemp[8] = temp_services if filetype == "boarding" else row[8]
+            rowTemp[15] = temp_services if filetype == "boarding" else row[12]
             rowTemp = tuple(rowTemp)
 
             data.append(dict(zip(headers, rowTemp)))

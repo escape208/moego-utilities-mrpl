@@ -25,15 +25,15 @@ function DaycareMetricsTable({ data }) {
             width: 100
         },
         {
-            headerName: 'Day Care dogs',
-            field: 'total_enrichment_daycare_dogs',
+            headerName: 'Full Day Care dogs',
+            field: 'total_full_day_dogs',
             headerClassName: 'table--column--header',
             type: 'number',
             width: 100
         },
         {
-            headerName: 'Day--n-Play',
-            field: 'total_day_n_play_dogs',
+            headerName: 'Half Day Care dogs',
+            field: 'total_half_day_dogs',
             headerClassName: 'table--column--header',
             type: 'number',
             width: 100

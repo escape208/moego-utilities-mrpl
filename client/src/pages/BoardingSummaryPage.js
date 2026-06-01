@@ -183,25 +183,6 @@ function BoardingSummaryPage() {
                         </Paper>
                     </Grid>
                     <Grid size={3}>
-                        <Paper elevation={3} style={{ padding: '16px', marginBottom: '16px', height: '250px' }}>
-                            <Grid container spacing={1}>
-                                <Grid size={12}>
-                                    <Typography variant="h5" component="div" color="primary">
-                                        Sleepover Average Per Day
-                                    </Typography>
-                                </Grid>
-                                <Grid size={12}>
-                                    <Typography variant="body2" component="div" color="textSecondary">
-                                        {!loading ? `Average between ${startPicker?.format('YYYY-MM-DD')} and ${endPicker?.format('YYYY-MM-DD')}.` : 'Loading...'}
-                                    </Typography>
-                                </Grid>
-                                <Grid size={12}>
-                                    <Typography variant="h2" component="div" color="primary">
-                                        {sleepoverAverage}
-                                    </Typography>
-                                </Grid>
-                            </Grid>
-                        </Paper>
                     </Grid>
                     <Grid size={12}>
                         <Paper elevation={3} style={{ padding: '16px', marginBottom: '16px', minHeight: '175px', cursor: 'pointer' }}>

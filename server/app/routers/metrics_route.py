@@ -184,17 +184,21 @@ def get_boarding_metrics(start: date, end: date) -> BoardingMetricsBase:
     total_dogs = 0
     overnight_dogs_tracker = []
     total_employee_dogs = 0
-    total_sleepover = 0
-    total_stay_n_play = 0
+    total_classic = 0
+    total_presidential = 0
+    total_training_retreat = 0
     total_in_house_dogs = 0
     total_arriving_dogs = 0
-    total_arriving_sleepover_dogs = 0
-    total_arriving_stay_n_play_dogs = 0
+    total_arriving_classic_dogs = 0
+    total_arriving_training_retreat_dogs = 0
+    total_arriving_presidential_dogs = 0
     total_departing_dogs = 0
-    total_departing_sleepover_dogs = 0
-    total_departing_stay_n_play_dogs = 0
-    total_overnight_sleepover_dogs = 0
-    total_overnight_stay_n_play_dogs = 0
+    total_departing_classic_dogs = 0
+    total_departing_presidential_dogs = 0
+    total_departing_training_retreat_dogs = 0
+    total_overnight_classic_dogs = 0
+    total_overnight_presidential_dogs = 0
+    total_overnight_training_retreat_dogs = 0
     total_overnight_dogs = 0
 
     for entry in filtered_boarding:
@@ -206,37 +210,48 @@ def get_boarding_metrics(start: date, end: date) -> BoardingMetricsBase:
             total_in_house_dogs += entry.number_of_dogs
             if entry.services:
                 for service in entry.services:
-                    if "sleepover" in service.lower():
-                        total_overnight_sleepover_dogs += entry.number_of_dogs
+                    if "presidential" in service.lower():
+                        total_overnight_presidential_dogs += entry.number_of_dogs
                         break
-                    if "stay-n-play" in service.lower():
-                        total_overnight_stay_n_play_dogs += entry.number_of_dogs
+                    if "classic" in service.lower():
+                        total_overnight_classic_dogs += entry.number_of_dogs
+                        break
+                    if "training retreat" in service.lower():
+                        total_overnight_training_retreat_dogs += entry.number_of_dogs
                         break
 
         if entry.start_date >= start:
             total_arriving_dogs += entry.number_of_dogs
             if entry.services:
                 for service in entry.services:
-                    if "sleepover" in service.lower():
-                        total_overnight_sleepover_dogs += entry.number_of_dogs
-                        total_arriving_sleepover_dogs += entry.number_of_dogs
+                    if "presidential" in service.lower():
+                        total_overnight_presidential_dogs += entry.number_of_dogs
+                        total_arriving_presidential_dogs += entry.number_of_dogs
                         break
-                    if "stay-n-play" in service.lower():
-                        total_overnight_stay_n_play_dogs += entry.number_of_dogs
-                        total_arriving_stay_n_play_dogs += entry.number_of_dogs
+                    if "classic" in service.lower():
+                        total_overnight_classic_dogs += entry.number_of_dogs
+                        total_arriving_classic_dogs += entry.number_of_dogs
+                        break
+                    if "training retreat" in service.lower():
+                        total_overnight_training_retreat_dogs += entry.number_of_dogs
+                        total_arriving_training_retreat_dogs += entry.number_of_dogs
                         break
 
         if entry.end_date <= end:
             total_departing_dogs += entry.number_of_dogs
             if entry.services:
                 for service in entry.services:
-                    if "sleepover" in service.lower():
-                        total_departing_sleepover_dogs += entry.number_of_dogs
-                        total_overnight_sleepover_dogs -= entry.number_of_dogs
+                    if "presidential" in service.lower():
+                        total_departing_presidential_dogs += entry.number_of_dogs
+                        total_overnight_presidential_dogs -= entry.number_of_dogs
                         break
-                    if "stay-n-play" in service.lower():
-                        total_departing_stay_n_play_dogs += entry.number_of_dogs
-                        total_overnight_stay_n_play_dogs -= entry.number_of_dogs
+                    if "classic" in service.lower():
+                        total_departing_classic_dogs += entry.number_of_dogs
+                        total_overnight_classic_dogs -= entry.number_of_dogs
+                        break
+                    if "training retreat" in service.lower():
+                        total_departing_training_retreat_dogs += entry.number_of_dogs
+                        total_overnight_training_retreat_dogs -= entry.number_of_dogs
                         break
 
         if entry.start_date > temp_start:
@@ -284,14 +299,20 @@ def get_boarding_metrics(start: date, end: date) -> BoardingMetricsBase:
 
         if entry.services:
             for service in entry.services:
-                if "sleepover" in service.lower():
-                    total_sleepover += entry.number_of_dogs * num_days_in_filter
+                if "classic" in service.lower():
+                    total_classic += entry.number_of_dogs * num_days_in_filter
                     break
 
         if entry.services:
             for service in entry.services:
-                if "stay-n-play" in service.lower():
-                    total_stay_n_play += entry.number_of_dogs * num_days_in_filter
+                if "presidential" in service.lower():
+                    total_presidential += entry.number_of_dogs * num_days_in_filter
+                    break
+
+        if entry.services:
+            for service in entry.services:
+                if "training retreat" in service.lower():
+                    total_training_retreat += entry.number_of_dogs * num_days_in_filter
                     break
 
     total_overnight_dogs = total_in_house_dogs + \
@@ -309,18 +330,22 @@ def get_boarding_metrics(start: date, end: date) -> BoardingMetricsBase:
         end_date=end,
         total_dogs=total_dogs,
         total_employee_dogs=total_employee_dogs,
-        total_sleepover_dogs=total_sleepover,
-        total_stay_n_play_dogs=total_stay_n_play,
+        total_classic_dogs=total_classic,
+        total_presidential_dogs=total_presidential,
+        total_training_retreat_dogs=total_training_retreat,
         total_in_house_dogs=total_in_house_dogs,
         total_arriving_dogs=total_arriving_dogs,
-        total_arriving_sleepover_dogs=total_arriving_sleepover_dogs,
-        total_arriving_stay_n_play_dogs=total_arriving_stay_n_play_dogs,
+        total_arriving_classic_dogs=total_arriving_classic_dogs,
+        total_arriving_presidential_dogs=total_arriving_presidential_dogs,
+        total_arriving_training_retreat_dogs=total_arriving_training_retreat_dogs,
         total_departing_dogs=total_departing_dogs,
-        total_departing_sleepover_dogs=total_departing_sleepover_dogs,
-        total_departing_stay_n_play_dogs=total_departing_stay_n_play_dogs,
+        total_departing_classic_dogs=total_departing_classic_dogs,
+        total_departing_presidential_dogs=total_departing_presidential_dogs,
+        total_departing_training_retreat_dogs=total_departing_training_retreat_dogs,
         total_overnight_dogs=total_overnight_dogs,
-        total_overnight_sleepover_dogs=total_overnight_sleepover_dogs,
-        total_overnight_stay_n_play_dogs=total_overnight_stay_n_play_dogs,
+        total_overnight_classic_dogs=total_overnight_classic_dogs,
+        total_overnight_presidential_dogs=total_overnight_presidential_dogs,
+        total_overnight_training_retreat_dogs=total_overnight_training_retreat_dogs,
         average_dogs_per_day=average_dogs_per_day
     )
 
@@ -330,7 +355,6 @@ def get_daycare_metrics(start: date, end: date) -> DaycareMetricsBase:
     filtered_daycare = get_daycare_between_dates(
         start=start, end=end, daycare_data=daycare_data)
 
-    start_date = start
     total_dogs = sum(entry.number_of_dogs for entry in filtered_daycare)
     total_employee_dogs = sum(
         entry.number_of_dogs for entry in filtered_daycare if entry.is_employee_booking)
