@@ -33,8 +33,8 @@ class DaycareMetricsBase(BaseModel):
     start_date: datetime.date
     total_dogs: int
     total_employee_dogs: int
-    total_enrichment_daycare_dogs: int
-    total_day_n_play_dogs: int
+    total_full_day_dogs: int
+    total_half_day_dogs: int
     total_unknown_daycare_dogs: int
 
 

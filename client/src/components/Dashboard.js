@@ -26,7 +26,7 @@ function Dashboard() {
 
     document.title = "MoeGo Utilities - Dashboard";
 
-    const [dayCareData, setDayCareData] = useState({ total_dogs: 0, total_employee_dogs: 0, total_enrichment_daycare_dogs: 0, total_day_n_play_dogs: 0, total_unknown_daycare_dogs: 0 });
+    const [dayCareData, setDayCareData] = useState({ total_dogs: 0, total_employee_dogs: 0, total_full_day_dogs: 0, total_half_day_dogs: 0, total_unknown_daycare_dogs: 0 });
     const [boardingData, setBoardingData] = useState({ total_dogs: 0, total_employee_dogs: 0, total_classic_dogs: 0, total_presidential_dogs: 0, total_training_retreat_dogs: 0, total_overnight_dogs: 0, total_in_house_dogs: 0, total_arriving_dogs: 0, total_arriving_classic_dogs: 0, total_arriving_presidential_dogs: 0, total_arriving_training_retreat_dogs: 0, total_departing_dogs: 0, total_departing_classic_dogs: 0, total_departing_presidential_dogs: 0, total_departing_training_retreat_dogs: 0, total_overnight_classic_dogs: 0, total_overnight_presidential_dogs: 0, total_overnight_training_retreat_dogs: 0, average_dogs_per_day: 0 });
     const [loading, setLoading] = useState(false);
     const [status, setStatus] = useState(null);
@@ -38,9 +38,9 @@ function Dashboard() {
     const [dayCareModalOpen, setDayCareModalOpen] = useState(false);
     const [boardingAppointments, setBoardingAppointments] = useState([]);
     const [boardingModalOpen, setBoardingModalOpen] = useState(false);
-    const [overnightDogs, setOvernightDogs] = useState({ total_dogs: 0, total_employee_dogs: 0, total_sleepover_dogs: 0, total_stay_n_play_dogs: 0, total_overnight_dogs: 0, total_in_house_dogs: 0, total_arriving_dogs: 0, total_arriving_sleepover_dogs: 0, total_arriving_stay_n_play_dogs: 0, total_departing_dogs: 0, total_departing_sleepover_dogs: 0, total_departing_stay_n_play_dogs: 0, total_overnight_sleepover_dogs: 0, total_overnight_stay_n_play_dogs: 0, average_dogs_per_day: 0 });
+    const [overnightDogs, setOvernightDogs] = useState({ total_dogs: 0, total_employee_dogs: 0, total_classic_dogs: 0, total_presidential_dogs: 0, total_overnight_dogs: 0, total_in_house_dogs: 0, total_arriving_dogs: 0, total_arriving_classic_dogs: 0, total_arriving_presidential_dogs: 0, total_departing_dogs: 0, total_departing_classic_dogs: 0, total_departing_presidential_dogs: 0, total_overnight_classic_dogs: 0, total_overnight_presidential_dogs: 0, average_dogs_per_day: 0 });
     const [overnightDate, setOvernightDate] = useState();
-    const [tomorrowDayCareDogs, setTomorrowDayCareDogs] = useState({ total_dogs: 0, total_employee_dogs: 0, total_enrichment_daycare_dogs: 0, total_day_n_play_dogs: 0, total_unknown_daycare_dogs: 0 });
+    const [tomorrowDayCareDogs, setTomorrowDayCareDogs] = useState({ total_dogs: 0, total_employee_dogs: 0, total_full_day_dogs: 0, total_half_day_dogs: 0, total_unknown_daycare_dogs: 0 });
     const [tomorrowDate, setTomorrowDate] = useState();
 
     function handleAlerts() {
@@ -239,7 +239,8 @@ function Dashboard() {
                             </Grid>
                             <Grid size={12}>
                                 <Typography variant="body1" component="div">
-                                    Day Care: <b>{tomorrowDayCareDogs.total_enrichment_daycare_dogs}</b> <br />
+                                    Full Day: <b>{tomorrowDayCareDogs.total_full_day_dogs}</b> <br />
+                                    Half Day: <b>{tomorrowDayCareDogs.total_half_day_dogs}</b> <br />
                                     Unknown Type: <b>{tomorrowDayCareDogs.total_unknown_daycare_dogs}</b> <br />
                                 </Typography>
                             </Grid>
@@ -288,7 +289,7 @@ function Dashboard() {
                             </Grid>
                             <Grid size={6}>
                                 <Typography component="div" color="primary">
-                                    <b>{dayCareData.total_enrichment_daycare_dogs}</b>
+                                    <b>{dayCareData.total_dogs}</b>
                                 </Typography>
                             </Grid>
                             <Grid size={6}>

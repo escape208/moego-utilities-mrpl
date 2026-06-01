@@ -358,22 +358,22 @@ def get_daycare_metrics(start: date, end: date) -> DaycareMetricsBase:
     total_dogs = sum(entry.number_of_dogs for entry in filtered_daycare)
     total_employee_dogs = sum(
         entry.number_of_dogs for entry in filtered_daycare if entry.is_employee_booking)
-    total_enrichment_daycare_dogs = 0
-    for entry in filtered_daycare:
-        if entry.services:
-            for service in entry.services:
-                if "enrichment" in service.lower():
-                    total_enrichment_daycare_dogs += entry.number_of_dogs
-                    break
-    total_day_n_play = 0
-    for entry in filtered_daycare:
-        if entry.services:
-            for service in entry.services:
-                if "day-n-play" in service.lower():
-                    total_day_n_play += entry.number_of_dogs
-                    break
+    total_full_day_dogs = 0
+    total_half_day_dogs = 0
     total_unknown_daycare_dogs = 0
+
     for entry in filtered_daycare:
+        if entry.services:
+            for service in entry.services:
+                if "full day" in service.lower():
+                    total_full_day_dogs += entry.number_of_dogs
+                    break
+                elif "half day" in service.lower():
+                    total_half_day_dogs += entry.number_of_dogs
+                    break
+                else:
+                    total_unknown_daycare_dogs += entry.number_of_dogs
+                    break
         if not entry.services:
             total_unknown_daycare_dogs += entry.number_of_dogs
 
@@ -381,8 +381,8 @@ def get_daycare_metrics(start: date, end: date) -> DaycareMetricsBase:
         start_date=start,
         total_dogs=total_dogs,
         total_employee_dogs=total_employee_dogs,
-        total_enrichment_daycare_dogs=total_enrichment_daycare_dogs,
-        total_day_n_play_dogs=total_day_n_play,
+        total_full_day_dogs=total_full_day_dogs,
+        total_half_day_dogs=total_half_day_dogs,
         total_unknown_daycare_dogs=total_unknown_daycare_dogs
     )
 
