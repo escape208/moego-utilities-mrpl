@@ -35,6 +35,7 @@ class DaycareMetricsBase(BaseModel):
     total_employee_dogs: int
     total_full_day_dogs: int
     total_half_day_dogs: int
+    total_day_train_dogs: int
     total_unknown_daycare_dogs: int
 
 

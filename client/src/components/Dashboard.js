@@ -26,7 +26,7 @@ function Dashboard() {
 
     document.title = "MoeGo Utilities - Dashboard";
 
-    const [dayCareData, setDayCareData] = useState({ total_dogs: 0, total_employee_dogs: 0, total_full_day_dogs: 0, total_half_day_dogs: 0, total_unknown_daycare_dogs: 0 });
+    const [dayCareData, setDayCareData] = useState({ total_dogs: 0, total_employee_dogs: 0, total_full_day_dogs: 0, total_half_day_dogs: 0, total_day_train_dogs: 0, total_unknown_daycare_dogs: 0 });
     const [boardingData, setBoardingData] = useState({ total_dogs: 0, total_employee_dogs: 0, total_classic_dogs: 0, total_presidential_dogs: 0, total_training_retreat_dogs: 0, total_overnight_dogs: 0, total_in_house_dogs: 0, total_arriving_dogs: 0, total_arriving_classic_dogs: 0, total_arriving_presidential_dogs: 0, total_arriving_training_retreat_dogs: 0, total_departing_dogs: 0, total_departing_classic_dogs: 0, total_departing_presidential_dogs: 0, total_departing_training_retreat_dogs: 0, total_overnight_classic_dogs: 0, total_overnight_presidential_dogs: 0, total_overnight_training_retreat_dogs: 0, average_dogs_per_day: 0 });
     const [loading, setLoading] = useState(false);
     const [status, setStatus] = useState(null);
@@ -40,7 +40,7 @@ function Dashboard() {
     const [boardingModalOpen, setBoardingModalOpen] = useState(false);
     const [overnightDogs, setOvernightDogs] = useState({ total_dogs: 0, total_employee_dogs: 0, total_classic_dogs: 0, total_presidential_dogs: 0, total_overnight_dogs: 0, total_in_house_dogs: 0, total_arriving_dogs: 0, total_arriving_classic_dogs: 0, total_arriving_presidential_dogs: 0, total_departing_dogs: 0, total_departing_classic_dogs: 0, total_departing_presidential_dogs: 0, total_overnight_classic_dogs: 0, total_overnight_presidential_dogs: 0, average_dogs_per_day: 0 });
     const [overnightDate, setOvernightDate] = useState();
-    const [tomorrowDayCareDogs, setTomorrowDayCareDogs] = useState({ total_dogs: 0, total_employee_dogs: 0, total_full_day_dogs: 0, total_half_day_dogs: 0, total_unknown_daycare_dogs: 0 });
+    const [tomorrowDayCareDogs, setTomorrowDayCareDogs] = useState({ total_dogs: 0, total_employee_dogs: 0, total_full_day_dogs: 0, total_half_day_dogs: 0, total_day_train_dogs: 0, total_unknown_daycare_dogs: 0 });
     const [tomorrowDate, setTomorrowDate] = useState();
 
     function handleAlerts() {
@@ -241,6 +241,7 @@ function Dashboard() {
                                 <Typography variant="body1" component="div">
                                     Full Day: <b>{tomorrowDayCareDogs.total_full_day_dogs}</b> <br />
                                     Half Day: <b>{tomorrowDayCareDogs.total_half_day_dogs}</b> <br />
+                                    Day Train: <b>{tomorrowDayCareDogs.total_day_train_dogs}</b> <br />
                                     Unknown Type: <b>{tomorrowDayCareDogs.total_unknown_daycare_dogs}</b> <br />
                                 </Typography>
                             </Grid>

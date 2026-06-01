@@ -22,21 +22,28 @@ function DaycareMetricsTable({ data }) {
             field: 'total_employee_dogs',
             headerClassName: 'table--column--header',
             type: 'number',
-            width: 100
+            width: 125
         },
         {
             headerName: 'Full Day Care dogs',
             field: 'total_full_day_dogs',
             headerClassName: 'table--column--header',
             type: 'number',
-            width: 100
+            width: 150
         },
         {
             headerName: 'Half Day Care dogs',
             field: 'total_half_day_dogs',
             headerClassName: 'table--column--header',
             type: 'number',
-            width: 100
+            width: 150
+        },
+        {
+            headerName: 'Day Train Dogs',
+            field: 'total_day_train_dogs',
+            headerClassName: 'table--column--header',
+            type: 'number',
+            width: 125
         },
         {
             headerName: "Unknown",

@@ -22,14 +22,14 @@ function BoardingMetricsTable({ data }) {
             field: 'total_in_house_dogs',
             headerClassName: 'table--column--header',
             type: 'number',
-            width: 100
+            width: 75
         },
         {
             headerName: 'Arriving',
             field: 'total_arriving_dogs',
             headerClassName: 'table--column--header',
             type: 'number',
-            width: 100
+            width: 75
         },
         {
             headerName: 'Departing',
@@ -43,21 +43,21 @@ function BoardingMetricsTable({ data }) {
             field: 'total_overnight_classic_dogs',
             headerClassName: 'table--column--header',
             type: 'number',
-            width: 125
+            width: 150
         },
         {
             headerName: 'Overnight Presidential',
             field: 'total_overnight_presidential_dogs',
             headerClassName: 'table--column--header',
             type: 'number',
-            width: 150
+            width: 175
         },
         {
             headerName: 'Overnight Training Retreat',
             field: 'total_overnight_training_retreat_dogs',
             headerClassName: 'table--column--header',
             type: 'number',
-            width: 150
+            width: 175
         },
         {
             headerName: 'Total Overnight',

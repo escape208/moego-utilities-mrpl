@@ -360,6 +360,7 @@ def get_daycare_metrics(start: date, end: date) -> DaycareMetricsBase:
         entry.number_of_dogs for entry in filtered_daycare if entry.is_employee_booking)
     total_full_day_dogs = 0
     total_half_day_dogs = 0
+    total_day_train_dogs = 0
     total_unknown_daycare_dogs = 0
 
     for entry in filtered_daycare:
@@ -370,6 +371,9 @@ def get_daycare_metrics(start: date, end: date) -> DaycareMetricsBase:
                     break
                 elif "half day" in service.lower():
                     total_half_day_dogs += entry.number_of_dogs
+                    break
+                elif "day train" in service.lower():
+                    total_day_train_dogs += entry.number_of_dogs
                     break
                 else:
                     total_unknown_daycare_dogs += entry.number_of_dogs
@@ -383,6 +387,7 @@ def get_daycare_metrics(start: date, end: date) -> DaycareMetricsBase:
         total_employee_dogs=total_employee_dogs,
         total_full_day_dogs=total_full_day_dogs,
         total_half_day_dogs=total_half_day_dogs,
+        total_day_train_dogs=total_day_train_dogs,
         total_unknown_daycare_dogs=total_unknown_daycare_dogs
     )
 
